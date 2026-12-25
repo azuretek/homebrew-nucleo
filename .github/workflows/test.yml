@@ -23,14 +23,14 @@ jobs:
       - name: style, install and test each formula
         env:
           HOMEBREW_NO_AUTO_UPDATE: "1"
-          HOMEBREW_NO_INSTALL_FROM_API: "1"
         run: |
           set -euo pipefail
-          tap=$(brew --repository)/Library/Taps/azuretek/homebrew-nucleo
-          rm -rf "$tap" && mkdir -p "$(dirname "$tap")" && cp -R "$GITHUB_WORKSPACE" "$tap"
-          brew style azuretek/nucleo
+          # setup-homebrew links this checkout into Homebrew as the tap azuretek/nucleo.
+          tap=$(brew --repository azuretek/nucleo)
           for f in "$tap"/Formula/*.rb; do
             name=$(basename "$f" .rb)
+            # Styled by formula name: styling the whole tap also lints its workflows and wants shellcheck.
+            brew style "azuretek/nucleo/$name"
             brew install "azuretek/nucleo/$name"
             brew test "azuretek/nucleo/$name"
             brew audit --formula "azuretek/nucleo/$name"

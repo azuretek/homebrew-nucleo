@@ -1,4 +1,5 @@
-# Written by azuretek/nucleoctl's ci/homebrew-formula.sh for v0.1.0-dev.51; a change here is overwritten by the next release.
+# Written by azuretek/nucleoctl's ci/homebrew-formula.sh for v0.1.0-dev.51.
+# A change made here is overwritten by the next release.
 class NucleoctlDev < Formula
   desc "Install, update, back up and roll back a Núcleo gateway"
   homepage "https://nucleo.azuretek.com"
