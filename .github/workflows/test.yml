@@ -1,0 +1,38 @@
+name: test
+
+# Installs every formula and runs its test, on Linux and on macOS, for each push and pull request.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  formulas:
+    name: formulas (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@main
+      - name: style, install and test each formula
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_FROM_API: "1"
+        run: |
+          set -euo pipefail
+          tap=$(brew --repository)/Library/Taps/azuretek/homebrew-nucleo
+          rm -rf "$tap" && mkdir -p "$(dirname "$tap")" && cp -R "$GITHUB_WORKSPACE" "$tap"
+          brew style azuretek/nucleo
+          for f in "$tap"/Formula/*.rb; do
+            name=$(basename "$f" .rb)
+            brew install "azuretek/nucleo/$name"
+            brew test "azuretek/nucleo/$name"
+            brew audit --formula "azuretek/nucleo/$name"
+            brew uninstall "azuretek/nucleo/$name"
+          done
