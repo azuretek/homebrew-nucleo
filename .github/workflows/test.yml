@@ -23,7 +23,6 @@ jobs:
       - name: style, install and test each formula
         env:
           HOMEBREW_NO_AUTO_UPDATE: "1"
-          HOMEBREW_NO_INSTALL_FROM_API: "1"
         run: |
           set -euo pipefail
           # setup-homebrew links this checkout into Homebrew as the tap azuretek/nucleo.
