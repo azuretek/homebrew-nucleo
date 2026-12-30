@@ -1,30 +1,30 @@
-# Written by azuretek/nucleoctl's ci/homebrew-formula.sh for v0.1.0-dev.65.
+# Written by azuretek/nucleoctl's ci/homebrew-formula.sh for v0.1.0-dev.67.
 # A change made here is overwritten by the next release.
 class NucleoctlDev < Formula
   desc "Install, update, back up and roll back a Núcleo gateway"
   homepage "https://nucleo.azuretek.com"
-  version "0.1.0-dev.65"
+  version "0.1.0-dev.67"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/azuretek/nucleoctl/releases/download/v0.1.0-dev.65/nucleoctl-aarch64-apple-darwin"
-      sha256 "2064b292327232b4e859d06bb33788ad7b7c0e0466b7a62cbb25325e4a7d8bf1"
+      url "https://github.com/azuretek/nucleoctl/releases/download/v0.1.0-dev.67/nucleoctl-aarch64-apple-darwin"
+      sha256 "e0490fd59dd63ccb54c6069bd416a18d9ddb788cb9e9d9071a35f7b326729b2a"
     end
     on_intel do
-      url "https://github.com/azuretek/nucleoctl/releases/download/v0.1.0-dev.65/nucleoctl-x86_64-apple-darwin"
-      sha256 "7c913d7c2f0524b72ccae97e6f8c11659648940ee1f84ea23d0bf7468fe2454f"
+      url "https://github.com/azuretek/nucleoctl/releases/download/v0.1.0-dev.67/nucleoctl-x86_64-apple-darwin"
+      sha256 "8276ebba5bfed772b228fcc02b5be80085b14af235697d58751b303f84bcaf38"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/azuretek/nucleoctl/releases/download/v0.1.0-dev.65/nucleoctl-aarch64-unknown-linux-musl"
-      sha256 "b5095d36390d36313d0fd4549bd1f18d87eb980260bccf462a519f39c30a5d1c"
+      url "https://github.com/azuretek/nucleoctl/releases/download/v0.1.0-dev.67/nucleoctl-aarch64-unknown-linux-musl"
+      sha256 "444595e8c82332346599acd69c47d607a69747fc06581cba3620474c7a08acd2"
     end
     on_intel do
-      url "https://github.com/azuretek/nucleoctl/releases/download/v0.1.0-dev.65/nucleoctl-x86_64-unknown-linux-musl"
-      sha256 "4855db51e8de5c2a05e814bdfe86d41104d7d5a909d59b2f9bdf4f5b14242009"
+      url "https://github.com/azuretek/nucleoctl/releases/download/v0.1.0-dev.67/nucleoctl-x86_64-unknown-linux-musl"
+      sha256 "91ba00a18e41bf0bda372c9601d3be85121c75e5373f9e3a23ff0ba9498dcfea"
     end
   end
 
@@ -33,6 +33,6 @@ class NucleoctlDev < Formula
   end
 
   test do
-    assert_equal "nucleoctl 0.1.0-dev.65", shell_output("#{bin}/nucleoctl --version").strip
+    assert_equal "nucleoctl 0.1.0-dev.67", shell_output("#{bin}/nucleoctl --version").strip
   end
 end
